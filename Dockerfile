@@ -1,6 +1,8 @@
 # Dockerfile for F1 Race Replay web prototype
-FROM python:3.11-slim
+FROM python:3.11-slim-bullseye
 
+# Avoid interactive prompts during package installation
+ENV DEBIAN_FRONTEND=noninteractive
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PORT=8000
@@ -8,12 +10,14 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 # System deps for some python packages (fastf1 may require build tools)
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential \
-    gcc \
-    libgl1-mesa-glx \
-    libglib2.0-0 \
-    && rm -rf /var/lib/apt/lists/*
+RUN set -eux; \
+    apt-get update; \
+    apt-get install -y --no-install-recommends --no-install-suggests \
+        apt-utils ca-certificates gnupg dirmngr \
+        build-essential gcc \
+        libgl1-mesa-glx libglib2.0-0 \
+    ; \
+    rm -rf /var/lib/apt/lists/*
 
 # Copy and install requirements
 COPY requirements.txt /app/requirements.txt
