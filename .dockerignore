@@ -1,0 +1,17 @@
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+build/
+dist/
+*.egg-info
+.git
+.gitignore
+computed_data/
+.fastf1-cache/
+node_modules/
+frontend/node_modules/

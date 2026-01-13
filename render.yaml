@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: f1-race-replay-web
+    env: docker
+    dockerfilePath: Dockerfile
+    repo: "<your-github-username>/<your-repo>"
+    branch: main
+    plan: free
+    instanceType: starter
+    autoDeploy: true
+    healthCheckPath: /
